@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# Solara Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Solara is a React application for managing photovoltaic installation and maintenance projects.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 20.19+ on the Node.js 20 line, or Node.js 22.12 or newer, with npm.
 
-## React Compiler
+Start the Spring Boot backend using the Docker Compose instructions in the [backend README](https://github.com/yassin-mjd/Gestion-Projet-PV-V2/blob/feature/Yassine-branch/README.md). The frontend expects the gateway at `http://localhost:9999`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From this repository's root, run
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+cd pv-project
+npm ci
+npm run dev -- --host localhost --port 5173 --strictPort
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open [Solara](http://localhost:5173/). Use [registration](http://localhost:5173/register) to create a client account on a fresh local database.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+If the page loads but sign-in fails, check that the gateway can reach the Users Service.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+curl -fsS http://localhost:9999/oauth2/jwks
+```
 
+The response should contain a JSON `keys` array. If you use a different API endpoint, set `VITE_API_BASE_URL` in `pv-project/.env.local` and restart Vite. The gateway's allowed origin must match the frontend origin, including its port.
+
+## Build and lint
+
+Run these commands from `pv-project`.
+
+```sh
+npm run build
+npm run lint
 ```
